@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Christmas Gift</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    height: 100vh;
+    background: linear-gradient(180deg, #b31217, #240b36);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    color: white;
+}
+
+/* Snow */
+.snow {
+    position: absolute;
+    top: -20px;
+    font-size: 18px;
+    animation: fall linear infinite;
+    opacity: 0.8;
+}
+@keyframes fall {
+    to {
+        transform: translateY(110vh);
+    }
+}
+
+/* Card */
+.card {
+    width: 90%;
+    max-width: 360px;
+    padding: 35px 25px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 25px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+}
+
+/* Text */
+.name {
+    font-size: 1.1em;
+    letter-spacing: 2px;
+    opacity: 0.9;
+    margin-bottom: 12px;
+}
+
+.main-text {
+    font-size: 1.8em;
+    font-weight: 600;
+    margin-bottom: 15px;
+    animation: glow 2s infinite alternate;
+}
+
+.sub {
+    font-size: 1em;
+    opacity: 0.9;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px #fff; }
+    to { text-shadow: 0 0 30px #ffdcdc; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <div class="name">✨ Nandu ✨</div>
+    <div class="main-text">You are my cutest Christmas gift 🎄🎁</div>
+    <div class="sub">Merry Christmas ❤️</div>
+</div>
+
+<script>
+for (let i = 0; i < 45; i++) {
+    let snow = document.createElement("div");
+    snow.className = "snow";
+    snow.innerHTML = "❄";
+    snow.style.left = Math.random() * 100 + "vw";
+    snow.style.animationDuration = (Math.random() * 3 + 2) + "s";
+    snow.style.fontSize = (Math.random() * 10 + 12) + "px";
+    document.body.appendChild(snow);
+}
+</script>
+
+</body>
+</html>
